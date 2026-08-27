@@ -1,0 +1,8 @@
+BASE: ["../../../_datasets/als_eval.yaml", "../../../_models/mit_umix_efficient.yaml", "../../../_seeds/471.yaml"]
+TAG: "p1_dm192_471"
+DATA:
+  BATCH_SIZE: 4
+MODEL:
+  ENCODER:
+    PATCH_SIZE: 1
+    EMBED_DIM: 192

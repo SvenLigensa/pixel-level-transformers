@@ -1,0 +1,8 @@
+BASE: ["../../_datasets/europe_train.yaml", "../../_models/mit_umix_efficient.yaml", "../../_seeds/471.yaml"]
+TAG: "p1_dm48_471"
+DATA:
+  BATCH_SIZE: 16
+MODEL:
+  ENCODER:
+    PATCH_SIZE: 1
+    EMBED_DIM: 48

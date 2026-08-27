@@ -1,0 +1,19 @@
+TAG: "base"
+TRAIN:
+  USE_CHECKPOINT: 1
+MODEL:
+  NAME: "mit_umix"
+  ENCODER:
+    TYPE: "MIT"
+    DEPTHS: [2, 2, 2, 2]
+    NUM_HEADS: [1, 2, 4, 8]
+    USE_DWCONV: True
+  DECODER:
+    TYPE: "UMIXFORMER"
+    USE_DWCONV: True
+    UMIXFORMER:
+      EMBED_DIM: 96
+      NUM_HEADS: [1, 2, 4, 8]
+      EFFICIENT: True
+  ATTENTION:
+    TYPE: "Efficient"

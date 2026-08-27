@@ -1,0 +1,12 @@
+.vscode/
+.venv*/
+__pycache__/
+output/
+ORIGINAL_output/
+*.out
+*.egg-info
+._*
+.DS_Store
+*.tex
+
+code/latex_visualizations/run_data/

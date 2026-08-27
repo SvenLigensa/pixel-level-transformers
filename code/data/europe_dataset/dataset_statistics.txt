@@ -1,0 +1,117 @@
+════════════════════════════════════════════════════════════════════════
+                EUROPE CANOPY HEIGHT DATASET — STATISTICS               
+════════════════════════════════════════════════════════════════════════
+  CSV directory : /scratch/tmp/sligensa/efficient-vision-attention/code/data/europe_dataset
+  Data path     : /cloud/wwu1/d_satdat/shared_satellite_data/datasets/canopy_height_prediction/ai4forest_random_s1_s2_12_12_256_256
+  Generated on  : 2026-05-12 23:57
+────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════
+  metadata_no_france.csv
+════════════════════════════════════════════════════════════════════════
+  Total rows   : 381,750
+  Unique tiles : 515
+  Years covered: 2019 – 2023  (5 years)
+
+  Rows & tiles per year:
+  Year    Patches     Tiles   
+  ------  ----------  --------
+  2019    76,950      513     
+  2020    76,770      515     
+  2021    76,800      512     
+  2022    76,781      512     
+  2023    74,449      512     
+
+  Patches per tile (distribution):
+    min=   2  p25= 750  median= 750  p75= 750  max= 750
+
+  Years observed per tile (distribution):
+    min=1  p25=5.0  median=5.0  p75=5.0  max=5
+
+  Tiles grouped by number of years available:
+  Years     Tiles     Share   
+  --------  --------  --------
+  1 year    2         0.4%    
+  2 years   1         0.2%    
+  5 years   512       99.4%   
+
+  GEDI points per patch (distribution):
+    min=    0  p25=   59  median=  124  p75=  212  max= 1028  mean=153.9
+
+  GEDI median canopy height q50 [m] (distribution):
+    min=1.64  p25=2.54  median=3.33  p75=8.16  max=87.12  mean=6.85
+
+════════════════════════════════════════════════════════════════════════
+  metadata_france.csv
+════════════════════════════════════════════════════════════════════════
+  Total rows   : 57,597
+  Unique tiles : 77
+  Years covered: 2019 – 2023  (5 years)
+
+  Rows & tiles per year:
+  Year    Patches     Tiles   
+  ------  ----------  --------
+  2019    11,550      77      
+  2020    11,550      77      
+  2021    11,550      77      
+  2022    11,550      77      
+  2023    11,397      77      
+
+  Patches per tile (distribution):
+    min= 659  p25= 750  median= 750  p75= 750  max= 750
+
+  Years observed per tile (distribution):
+    min=5  p25=5.0  median=5.0  p75=5.0  max=5
+
+  Tiles grouped by number of years available:
+  Years     Tiles     Share   
+  --------  --------  --------
+  5 years   77        100.0%  
+
+  GEDI points per patch (distribution):
+    min=    0  p25=   64  median=  126  p75=  205  max=  753  mean=147.6
+
+  GEDI median canopy height q50 [m] (distribution):
+    min=1.49  p25=2.65  median=3.54  p75=9.68  max=76.71  mean=7.12
+
+════════════════════════════════════════════════════════════════════════
+  TRAIN / VAL SPLIT  (metadata_no_france.csv, FILE_CAP=2000)
+════════════════════════════════════════════════════════════════════════
+  Total rows in CSV     : 381,750
+  Files after cap       : 381,750   (cap = 2000)
+  Train patches         : 380,550  (99.7%)
+  Val   patches         : 1,200   (0.3%)
+  Val split seed        : 1234
+  Val cap               : min(10% × N, 1200)
+
+════════════════════════════════════════════════════════════════════════
+  COMBINED OVERVIEW  (no_france + france)
+════════════════════════════════════════════════════════════════════════
+  Total patches (both CSVs): 439,347
+  Unique tiles             : 592
+    of which no-france     : 515  (87.0%)
+    of which france        : 77  (13.0%)
+
+  Patches per year (combined):
+  Year    Patches     Share   
+  ------  ----------  --------
+  2019    88,500      20.1%   
+  2020    88,320      20.1%   
+  2021    88,350      20.1%   
+  2022    88,331      20.1%   
+  2023    85,846      19.5%   
+
+════════════════════════════════════════════════════════════════════════
+  SENTINEL-2 TEMPORAL DEPTH  (months per patch)
+════════════════════════════════════════════════════════════════════════
+  Sampled 50 patches from no-france split.
+  min=12  median=12  max=12
+
+  Month count distribution:
+  Months    Patches   Share   
+  --------  --------  --------
+  12        50        100.0%  
+
+════════════════════════════════════════════════════════════════════════
+  END OF REPORT
+════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,23 @@
+BASE: ["../../_datasets/als_eval.yaml"]
+DATA:
+  BATCH_SIZE: 256
+MODEL:
+  NAME: "swinunet"
+  MLP_RATIO: 4
+  ENCODER:
+    TYPE: "Swin"
+    PATCH_SIZE: 4
+    EMBED_DIM: 96
+    # Swin-Tiny: [2, 2, 6, 2]
+    DEPTHS: [2, 2, 2, 2]
+    # Head dim = 32 (96/3, 192/6, 384/12, 768/24)
+    NUM_HEADS: [3, 6, 12, 24]
+  DECODER:
+    TYPE: "Swin"
+    SWINUNET:
+      DEPTHS: [2, 2, 2]
+  ATTENTION:
+    TYPE: "Window"
+    QKV_BIAS: True
+    WINDOW:
+      SIZE: 7

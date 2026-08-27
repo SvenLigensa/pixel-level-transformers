@@ -1,0 +1,18 @@
+# DPT baseline (Ranftl 2021) — ViT-B/16 encoder + DPT decoder, random init
+# Reference: https://github.com/isl-org/DPT
+BASE: ["../_datasets/europe_train.yaml"]
+TAG: "default"
+DATA:
+  BATCH_SIZE: 32
+TRAIN:
+  BASE_LR: 5e-5
+  WARMUP_LR: 5e-8
+  MIN_LR: 5e-7
+  LR_SCHEDULER:
+    WARMUP_IMAGES: 100000
+MODEL:
+  NAME: "dpt"
+  ENCODER:
+    TYPE: "BASELINE"
+  DECODER:
+    TYPE: "DPT"

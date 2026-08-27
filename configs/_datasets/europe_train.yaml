@@ -1,0 +1,20 @@
+# Training on GEDI labels across Europe (but excluding areas of France, covered by the ALS dataset)
+DATA:
+  DATASET: "europe-canopy"
+  DATA_PATH: "/scratch/tmp/sligensa/datasets/europe_canopy"
+  VISUALIZE_FILES: [
+    "T29SNB_2022_13.npz",
+    "T29SND_2022_58.npz",
+    "T29TMH_2021_115.npz",
+    "T29TPE_2020_11.npz",
+    "T3OSUH_2023_119.npz",
+    "T3OSUH_2023_121.npz",
+    "T3OSYJ_2022_104.npz",
+    "T3OUWU_2022_20.npz",
+    "T31TCM_2022_20.npz",
+    "T31TDG_2019_25.npz",
+    "T31TEN_2019_17.npz",
+    "T34TGK_2023_103.npz"
+  ]
+TRAIN:
+  EPOCHS: 6

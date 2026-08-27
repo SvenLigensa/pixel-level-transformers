@@ -1,0 +1,9 @@
+BASE: ["../../../_datasets/als_eval.yaml", "../../../_models/mit_umix_efficient.yaml", "../../../_seeds/738.yaml"]
+TAG: "p8_dm12_738"
+DATA:
+  BATCH_SIZE: 256
+MODEL:
+  LEARNED_UPSAMPLE: True
+  ENCODER:
+    PATCH_SIZE: 8
+    EMBED_DIM: 12

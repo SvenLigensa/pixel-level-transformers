@@ -1,0 +1,15 @@
+BASE: ["../../_datasets/europe_train.yaml", "../../_models/mit_umix_efficient.yaml", "../../_seeds/376.yaml"]
+TAG: "p1_dm96_efficient_swin_376"
+DATA:
+  BATCH_SIZE: 8
+MODEL:
+  ENCODER:
+    PATCH_SIZE: 1
+    EMBED_DIM: 96
+  DECODER:
+    UMIXFORMER:
+      ATTENTION_TYPE: "Window"
+  ATTENTION:
+    TYPE: "Efficient"
+    WINDOW:
+      SIZE: 7

@@ -1,0 +1,12 @@
+# Residual U-Net baseline (Tolan 2024) — U-Net with residual encoder/decoder blocks
+# Reference: https://www.sciencedirect.com/science/article/pii/S003442572300439X
+BASE: ["../_datasets/europe_train.yaml"]
+TAG: "default"
+DATA:
+  BATCH_SIZE: 32
+MODEL:
+  NAME: "resunet"
+  ENCODER:
+    TYPE: "BASELINE"
+  DECODER:
+    TYPE: "RESUNET"

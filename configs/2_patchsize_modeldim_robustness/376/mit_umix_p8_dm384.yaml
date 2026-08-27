@@ -1,0 +1,9 @@
+BASE: ["../../_datasets/europe_train.yaml", "../../_models/mit_umix_efficient.yaml", "../../_seeds/376.yaml"]
+TAG: "p8_dm384_376"
+DATA:
+  BATCH_SIZE: 64
+MODEL:
+  LEARNED_UPSAMPLE: True
+  ENCODER:
+    PATCH_SIZE: 8
+    EMBED_DIM: 384

@@ -1,0 +1,50 @@
+# Reconstruction of the default Swin-Unet (Cao et al., 2022) architecture.
+# Based on Swin-Tiny backbone with a symmetric U-shaped transformer decoder.
+#
+# DEVIATIONS FROM THE ORIGINAL SWIN-UNET PAPER:
+#
+# Architecture:
+#   1. Decoder depths [2, 2, 2] instead of symmetric mirror [2, 2, 6] of the encoder.
+#      The encoder's deep stage-2 (6 blocks) cannot be mirrored in the decoder because
+#      the drop-path schedule in TransformerBlock indexes DEPTHS in forward order while
+#      Stage indexes it in reverse (DEPTHS[-stage_idx - 1]). Non-palindromic DEPTHS
+#      cause an IndexError. Using [2, 2, 2] is safe and still faithful in spirit
+#      (each decoder stage has 2 blocks, matching 3 of the 4 encoder stages).
+#   2. Final upsampling uses two sequential 2x PatchExpand layers instead of the
+#      original's single 4x linear projection + pixel-shuffle reshape.
+#
+# Task-specific (not architectural):
+#   3. Input: 12-channel Sentinel-2 (256x256) instead of 3/1-channel images (224x224).
+#      Feature map resolutions become 64->32->16->8 instead of 56->28->14->7, so
+#      window_size=7 no longer tiles perfectly (padding is applied automatically).
+#   4. Pixel-wise regression (1 output) instead of multi-class segmentation.
+#   5. L1 (MAE) loss instead of cross-entropy + Dice.
+#   6. AdamW + cosine LR schedule (framework default) instead of SGD + poly LR.
+#   7. Trained from scratch (no ImageNet pre-trained Swin-T weights).
+#   8. No regularization
+
+BASE: ["../_datasets/europe_train.yaml"]
+
+DATA:
+  BATCH_SIZE: 256
+
+MODEL:
+  NAME: "swinunet"
+  MLP_RATIO: 4
+  ENCODER:
+    TYPE: "Swin"
+    PATCH_SIZE: 4
+    EMBED_DIM: 96
+    # Swin-Tiny: [2, 2, 6, 2]
+    DEPTHS: [2, 2, 2, 2]
+    # Head dim = 32 (96/3, 192/6, 384/12, 768/24)
+    NUM_HEADS: [3, 6, 12, 24]
+  DECODER:
+    TYPE: "Swin"
+    SWINUNET:
+      DEPTHS: [2, 2, 2]
+  ATTENTION:
+    TYPE: "Window"
+    QKV_BIAS: True
+    WINDOW:
+      SIZE: 7

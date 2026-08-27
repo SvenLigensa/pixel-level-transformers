@@ -1,0 +1,55 @@
+# Reconstruction of SegFormer-B2 (Xie et al., NeurIPS 2021).
+# MiT-B2 encoder + lightweight All-MLP decoder.
+#
+# DEVIATIONS FROM THE ORIGINAL SEGFORMER-B2:
+#
+# Architecture:
+#   1. Stage embed dims are [64, 128, 256, 512] instead of [64, 128, 320, 512].
+#      This framework scales as EMBED_DIM * 2^i, so the original 320 at stage 2
+#      cannot be represented. This reduces stage-2 capacity and parameter count.
+#   2. Num heads at stage 2: 4 instead of 5 (since 256 is not divisible by 5).
+#      Head dim remains 64 at all stages (matching the original for stages 0, 1, 3).
+#   3. Decoder dropout: 0.0 instead of 0.1. The framework shares DROP_RATE between
+#      encoder FFN and decoder; the original uses 0.0 for encoder, 0.1 for decoder.
+#
+# Task-specific (not architectural):
+#   4. Input: 12-channel Sentinel-2 (256x256) instead of 3-channel RGB (512x512).
+#   5. Pixel-wise regression (1 output) instead of multi-class segmentation.
+#   6. L1 (MAE) loss instead of cross-entropy.
+#   7. Cosine LR schedule instead of polynomial LR decay.
+#   8. Trained from scratch (no ImageNet pre-trained MiT-B2 weights).
+#   9. No regularization
+#
+# For lighter variants, adjust:
+#   B0: EMBED_DIM=32, DEPTHS=[2,2,2,2], NUM_HEADS=[1,2,4,8], SEGFORMER.EMBED_DIM=256
+#   B1: EMBED_DIM=64, DEPTHS=[2,2,2,2], NUM_HEADS=[1,2,4,8], SEGFORMER.EMBED_DIM=256
+
+BASE: ["../_datasets/europe_train.yaml"]
+
+DATA:
+  BATCH_SIZE: 128
+
+MODEL:
+  NAME: "segformer"
+  MLP_RATIO: 4
+  ENCODER:
+    TYPE: "MIT"
+    # Overlapping patch embed: stage 0 gets kernel=7, stride=4; stages 1-3 get kernel=3, stride=2
+    PATCH_SIZE: 4
+    EMBED_DIM: 64
+    # MiT-B2 depths
+    DEPTHS: [3, 4, 6, 3]
+    # Original [1, 2, 5, 8]; 5 heads impossible at stage 2 (256/5 != int), see deviation #2
+    NUM_HEADS: [1, 2, 4, 8]
+    # Mix-FFN with depthwise convolution (key SegFormer design choice)
+    USE_DWCONV: True
+  DECODER:
+    TYPE: "SEGFORMER"
+    SEGFORMER:
+      EMBED_DIM: 768
+  ATTENTION:
+    TYPE: "SpatialReduction"
+    QKV_BIAS: True
+    SRA:
+      # Reduces K/V spatial dims: 64->8, 32->8, 16->8, 8->8 (full attention at stage 3)
+      REDUCTION_RATIOS: [8, 4, 2, 1]

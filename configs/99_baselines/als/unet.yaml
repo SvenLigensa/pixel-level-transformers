@@ -1,0 +1,14 @@
+# **Standard U-Net baseline**
+# Paper (Ronneberger 2015): https://link.springer.com/chapter/10.1007/978-3-319-24574-4_28
+# Used by (Schwartz 2023): https://essd.copernicus.org/articles/15/4927/2023/
+# Reference Implementation: https://github.com/milesial/Pytorch-UNet
+BASE: ["../../_datasets/als_eval.yaml"]
+TAG: "default"
+DATA:
+  BATCH_SIZE: 32
+MODEL:
+  NAME: "unet"
+  ENCODER:
+    TYPE: "BASELINE"
+  DECODER:
+    TYPE: "UNET"

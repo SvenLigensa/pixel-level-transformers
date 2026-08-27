@@ -1,0 +1,12 @@
+# Depth Anything V2 baseline (Yang 2024) — ViT-B + DPTHead decoder, random init
+# Reference: https://github.com/DepthAnything/Depth-Anything-V2
+BASE: ["../../_datasets/als_eval.yaml"]
+TAG: "default"
+DATA:
+  BATCH_SIZE: 32
+MODEL:
+  NAME: "depth_anything_v2"
+  ENCODER:
+    TYPE: "BASELINE"
+  DECODER:
+    TYPE: "DEPTH_ANYTHING_V2"

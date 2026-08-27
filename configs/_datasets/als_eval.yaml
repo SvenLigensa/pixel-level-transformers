@@ -1,0 +1,36 @@
+# Configuration to evaluate on ALS and GEDI data in parts of France
+EVAL_MODE: True
+DATA:
+  DATASET: "open-canopy"
+  DATA_PATH: "/scratch/tmp/sligensa/datasets/open_canopy_processed"
+  VISUALIZE_FILES: [
+    "compressed_lidar_20210406371164_10x10_row22_col19.npz",
+    "compressed_lidar_20210413369082_10x10_row10_col19.npz",
+    "compressed_lidar_20210424375874_10x10_row16_col3.npz",
+    "compressed_lidar_20210525355745_10x10_row11_col7.npz",
+    "compressed_lidar_20210625362642_10x10_row9_col14.npz",
+    "compressed_lidar_20210705376404_10x10_row7_col0.npz",
+    "compressed_lidar_20210705376404_10x10_row14_col15.npz",
+    "compressed_lidar_20210809364756_10x10_row4_col8.npz",
+    "compressed_lidar_20210923367028_10x10_row22_col12.npz",
+    "compressed_lidar_20220420361634_10x10_row11_col2.npz",
+    "compressed_lidar_20220705370843_10x10_row18_col17.npz",
+    "compressed_lidar_20220716379246_10x10_row8_col2.npz",
+    "compressed_lidar_20220719366161_10x10_row4_col14.npz",
+    "compressed_lidar_20210525355745_10x10_row7_coll.npz",
+    "compressed_lidar_20210625362642_10x10_row3_col5.npz",
+    "compressed_lidar_20220711372142_10x10_row13_col0.npz",
+    "compressed_lidar_20230417400315_10x10_row19_col4.npz",
+    "compressed_lidar_20230602369375_10x10_row10_col12.npz",
+    "compressed_lidar_20230614373845_10x10_row19_col15.npz",
+    "compressed_lidar_20210701363672_10x10_row11_col0.npz",
+    "compressed_lidar_20210701363672_10x10_row12_col0.npz",
+    "compressed_lidar_20210701363672_10x10_row19_col14.npz",
+    "compressed_lidar_20211018371095_10x10_row11_col19.npz",
+    "compressed_lidar_20220611362160_10x10_row23_col19.npz",
+    "compressed_lidar_20210705376404_10x10_row12_col7.npz",
+    "compressed_lidar_20220419366095_10x10_row3_col22.npz",
+    "compressed_lidar_20220514370671_10x10_row20_col6.npz",
+    "compressed_lidar_20230602369375_10x10_row1_col6.npz",
+    "compressed_lidar_20230905380132_10x10_row7_col15.npz"
+  ]

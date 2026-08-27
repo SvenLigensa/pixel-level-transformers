@@ -1,0 +1,13 @@
+BASE: ["../_datasets/europe_train.yaml", "../_models/mit_umix_efficient.yaml"]
+TAG: "p1_dm96_fa_efficient"
+DATA:
+  BATCH_SIZE: 8
+MODEL:
+  ENCODER:
+    PATCH_SIZE: 1
+    EMBED_DIM: 96
+  DECODER:
+    UMIXFORMER:
+      ATTENTION_TYPE: "Efficient"
+  ATTENTION:
+    TYPE: "FlashAttention"

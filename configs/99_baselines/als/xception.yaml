@@ -1,0 +1,12 @@
+# Xception baseline (Lang 2023) — xceptionS2_18blocks_512 with long skip
+# Reference: https://github.com/langnico/global-canopy-height-model
+BASE: ["../../_datasets/als_eval.yaml"]
+TAG: "default"
+DATA:
+  BATCH_SIZE: 1
+MODEL:
+  NAME: "xception"
+  ENCODER:
+    TYPE: "BASELINE"
+  DECODER:
+    TYPE: "XCEPTION"
